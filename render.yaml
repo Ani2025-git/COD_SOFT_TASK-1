@@ -8,13 +8,13 @@ services:
     startCommand: npm start
     envVars:
       - key: PORT
-        value: 10000
+        value: "10000"
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_URL
-        sync: false
+        value: https://jobboard-client-2k5f.onrender.com
       - key: EMAIL_USER
         sync: false
       - key: EMAIL_PASS
@@ -24,12 +24,11 @@ services:
     name: jobboard-client
     runtime: static
     rootDir: client
-    plan: free
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://jobboard-api.onrender.com/api
+        value: https://jobboard-api-2k5f.onrender.com/api
     routes:
       - type: rewrite
         source: /*
